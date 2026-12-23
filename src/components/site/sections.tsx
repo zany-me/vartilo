@@ -1,7 +1,7 @@
 import { useState, type CSSProperties } from "react";
 
 import { facts, faqs, moduleGroups, modules, PHONE_DISPLAY, roles, type ShapeName } from "@/content/site";
-import { Icon, Kinetic, LogoMark, Shape } from "./marks";
+import { Icon, Kinetic, Shape } from "./marks";
 import { useUi } from "./ui";
 
 const links = [
@@ -18,7 +18,7 @@ export function Nav() {
   return (
     <header className={open ? "nav open" : "nav"}>
       <a href="#top" className="brand" aria-label="Vartilo, back to top">
-        <LogoMark /> Vartilo
+        <img src="/vartilo-icon.svg" alt="" width="28" height="24" /> Vartilo
       </a>
       <nav id="site-menu" aria-label="Main" onClick={() => setOpen(false)}>
         {links.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
@@ -207,7 +207,7 @@ export function Finale() {
       </section>
       <footer className="footer">
         <div className="footer-inner">
-          <p className="footer-brand"><LogoMark /> Vartilo</p>
+          <p className="footer-brand"><img src="/vartilo-icon-pink.svg" alt="" width="48" height="41" /> Vartilo</p>
           <nav aria-label="Footer">
             <h2>Explore</h2>
             {links.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
