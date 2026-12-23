@@ -1,5 +1,6 @@
 import { StructuredData } from "@/components/StructuredData";
 import { faqs } from "@/content/site";
+import { SITE_URL } from "@/lib/site-url";
 import { HomeClient } from "./home-client";
 
 const jsonLd = JSON.stringify({
@@ -8,7 +9,7 @@ const jsonLd = JSON.stringify({
     {
       "@type": "SoftwareApplication",
       name: "Vertilo",
-      url: "https://vertilo.tech/",
+      url: `${SITE_URL}/`,
       applicationCategory: "BusinessApplication",
       operatingSystem: "Web, iOS, Android",
       description: "Office GSM calling and sales CRM with live coaching, meetings and AI.",

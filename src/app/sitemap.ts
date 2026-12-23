@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const SITE_URL = "https://vertilo.tech";
+import { SITE_URL } from "@/lib/site-url";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -12,4 +12,3 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 }
-

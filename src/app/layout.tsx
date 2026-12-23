@@ -2,10 +2,9 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 
 import appMeta from "../app-meta.json";
+import { SITE_URL } from "@/lib/site-url";
 import "../site.css";
 
-// Link previews need an absolute address. Change this if the public domain changes.
-const SITE_URL = "https://vertilo.tech";
 const title = appMeta.og_title;
 const description = appMeta.og_description;
 const image = `${SITE_URL}${appMeta.og_image_url}`;

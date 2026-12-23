@@ -1,6 +1,6 @@
 # Vertilo website
 
-The public site for vertilo.tech. Built with Next.js (App Router), React 19, GSAP ScrollTrigger, and Lenis.
+The public site for vertilo.tech. Built with Next.js (App Router), React 19, GSAP ScrollTrigger, and Lenis. Ready to deploy on Vercel.
 
 ## Run it on your computer
 
@@ -9,9 +9,14 @@ Needs Node.js 22 or newer.
     npm install
     npm run dev
 
-## Environment variables
+## Deploy on Vercel
 
-Set `MONGODB_URI` in `.env` when connecting MongoDB.
+1. Push this repository to GitHub, GitLab, or Bitbucket.
+2. Import the repository in [Vercel](https://vercel.com/new) (Framework Preset: **Next.js** is detected automatically).
+3. Add environment variables in **Project Settings -> Environment Variables** (see `.env.example`):
+   - `MONGODB_URI`
+   - `NEXT_PUBLIC_SITE_URL` (optional; defaults to Vercel's production domain or `https://vertilo.tech`)
+4. Click **Deploy**.
 
 ## Where to change things
 
@@ -27,7 +32,7 @@ Set `MONGODB_URI` in `.env` when connecting MongoDB.
 | Film player | `src/components/site/film.tsx` |
 | Book Demo form and API route | `src/components/site/demo.tsx`, `src/app/api/demo/route.ts` |
 | Product screens | `public/screens` (each has a 1600px and an 800px version) |
-| Page title and share image | `src/app-meta.json`, `SITE_URL` in `src/app/layout.tsx` |
+| Page title, share image, site URL | `src/app-meta.json`, `src/lib/site-url.ts` |
 
 ## Film hosting
 
