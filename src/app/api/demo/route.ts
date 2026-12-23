@@ -54,6 +54,7 @@ export async function POST(request: NextRequest) {
       teamSize: parsed.data.teamSize,
       phone: parsed.data.phone || null,
       email: parsed.data.email || null,
+      status: "new",
       visitorKey: key,
       createdAt: new Date(),
     });
