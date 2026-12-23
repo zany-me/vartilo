@@ -107,16 +107,28 @@ export function Marquee() {
 export function Modules() {
   const { openInspect } = useUi();
   const [group, setGroup] = useState<string>("All");
+  const [expanded, setExpanded] = useState(false);
   const shown = modules.filter((m) => group === "All" || m.group === group);
+  const hasMore = group === "All" && shown.length > 6;
   return (
     <section className="modules" id="modules" aria-labelledby="modules-title">
       <Kinetic id="modules-title" lines={["Everything in the box."]} />
       <div className="chips" role="group" aria-label="Filter modules">
         {["All", ...moduleGroups].map((g) => (
-          <button key={g} type="button" aria-pressed={g === group} onClick={() => setGroup(g)}>{g}</button>
+          <button
+            key={g}
+            type="button"
+            aria-pressed={g === group}
+            onClick={() => {
+              setGroup(g);
+              setExpanded(false);
+            }}
+          >
+            {g}
+          </button>
         ))}
       </div>
-      <ul className="module-list">
+      <ul className={expanded || !hasMore ? "module-list expanded" : "module-list"}>
         {shown.map((m) => (
           <li key={m.name} data-group={m.group}>
             <h3>{m.name}</h3>
@@ -129,6 +141,11 @@ export function Modules() {
           </li>
         ))}
       </ul>
+      {hasMore && (
+        <button type="button" className="module-more" onClick={() => setExpanded((v) => !v)}>
+          {expanded ? "Show fewer modules" : `Show all ${shown.length} modules`}
+        </button>
+      )}
     </section>
   );
 }

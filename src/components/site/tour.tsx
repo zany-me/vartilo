@@ -137,20 +137,33 @@ function ShotView({ shot, index }: { shot: Shot; index: number }) {
 
 export function Tour() {
   const { shot: active, motion, openInspect } = useUi();
+  const [mobileChapter, setMobileChapter] = useState(0);
+
   return (
     <section className="tour" id="tour" aria-label="Product tour in six chapters">
-      <nav className="tour-jump" aria-label="Jump to chapter">
+      <nav className="tour-jump" aria-label="Product tour chapters">
         {chapters.map((c, ci) => (
-          <a key={c.n} href={`#ch-${ci + 1}`} style={{ "--acc": c.accent } as CSSProperties}>
+          <button
+            key={c.n}
+            type="button"
+            aria-pressed={mobileChapter === ci}
+            style={{ "--acc": c.accent } as CSSProperties}
+            onClick={() => setMobileChapter(ci)}
+          >
             <b>{c.n}</b>
             <span>{c.short}</span>
-          </a>
+          </button>
         ))}
       </nav>
       <div className="tour-pin">
         <div className="tour-dark" aria-hidden="true" />
         {chapters.map((c, ci) => (
-          <article key={c.n} className="ch" id={`ch-${ci + 1}`} style={{ "--acc": c.accent } as CSSProperties}>
+          <article
+            key={c.n}
+            className={mobileChapter === ci ? "ch ch-active" : "ch"}
+            id={`ch-${ci + 1}`}
+            style={{ "--acc": c.accent } as CSSProperties}
+          >
             <Shape name={c.shape} className="ch-shape" />
             <div className="ch-world">
               <div className="tilt">
@@ -197,6 +210,23 @@ export function Tour() {
                   })}
                 </div>
               </div>
+            </div>
+            <div className="ch-pager">
+              <button
+                type="button"
+                disabled={ci === 0}
+                onClick={() => setMobileChapter(Math.max(0, ci - 1))}
+              >
+                <Icon name="back" /> Previous
+              </button>
+              <span>{c.n} / 0{chapters.length}</span>
+              <button
+                type="button"
+                disabled={ci === chapters.length - 1}
+                onClick={() => setMobileChapter(Math.min(chapters.length - 1, ci + 1))}
+              >
+                Next <Icon name="right" />
+              </button>
             </div>
           </article>
         ))}

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 
 import { demoSchema, teamSizes, type DemoInput } from "@/lib/demo-schema";
-import { Icon } from "./marks";
+import { Icon, LogoMark } from "./marks";
 import { useUi } from "./ui";
 
 type Errors = Partial<Record<string, string>>;
@@ -46,9 +46,9 @@ export function DemoModal({ onClose }: { onClose: () => void }) {
       parsed.error.issues.forEach((i) => {
         next[String(i.path[0])] ??= i.message;
       });
-      if (!values.phone.trim() && !values.email.trim()) next.phone ??= "Add a phone number or an email address.";
+      if (!values.phone?.trim() && !values.email?.trim()) next.phone ??= "Add a phone number or an email address.";
       setErrors(next);
-      const first = ["name", "company", "teamSize", "phone", "email"].find((k) => next[k]);
+      const first = ["name", "company", "phone", "email", "teamSize"].find((k) => next[k]);
       form.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
       return;
     }
@@ -93,50 +93,72 @@ export function DemoModal({ onClose }: { onClose: () => void }) {
       }}
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
-      <div className="demo-inner">
-        <button type="button" className="demo-close" onClick={onClose} aria-label="Close">
-          <Icon name="close" />
-        </button>
-        {state === "done" ? (
-          <div role="status" className="demo-done">
-            <h2 id="demo-title">Request received.</h2>
-            <p>We will use the details you gave to arrange your walkthrough.</p>
-            <button type="button" className="demo-submit" onClick={onClose}>Back to the site</button>
+      <div className="demo-shell">
+        <header className="demo-head">
+          <div className="demo-head-top">
+            <span className="demo-brand">
+              <LogoMark /> Vartilo
+            </span>
+            <span className="demo-pill">Live 15-min walkthrough</span>
+            <button type="button" className="demo-close" onClick={onClose} aria-label="Close">
+              <Icon name="close" />
+            </button>
           </div>
-        ) : (
-          <>
-            <h2 id="demo-title">Book a live walkthrough</h2>
-            <p>See Vartilo with your own calling setup in mind.</p>
+          {state !== "done" && (
+            <div className="demo-head-copy">
+              <h2 id="demo-title">Book a live walkthrough</h2>
+              <p>See Vartilo tailored to your office GSM gateway and sales team.</p>
+            </div>
+          )}
+        </header>
+
+        <div className="demo-inner">
+          {state === "done" ? (
+            <div role="status" className="demo-done">
+              <span className="demo-done-mark" aria-hidden="true">✓</span>
+              <h2 id="demo-title">Walkthrough requested.</h2>
+              <p>We received your details and will reach out shortly to schedule your live session.</p>
+              <button type="button" className="demo-submit" onClick={onClose}>
+                <span>Back to the site</span>
+                <i><Icon name="right" /></i>
+              </button>
+            </div>
+          ) : (
             <form ref={form} onSubmit={submit} noValidate>
               <Field id="name" label="Your name" error={errors.name}>
-                <input {...attrs("name")} autoComplete="name" />
+                <input {...attrs("name")} autoComplete="name" placeholder="Aarav Sharma" />
               </Field>
               <Field id="company" label="Company" error={errors.company}>
-                <input {...attrs("company")} autoComplete="organization" />
+                <input {...attrs("company")} autoComplete="organization" placeholder="Acme Mobility" />
               </Field>
               <Field id="phone" label="Phone" error={errors.phone}>
-                <input {...attrs("phone")} type="tel" autoComplete="tel" />
+                <input {...attrs("phone")} type="tel" autoComplete="tel" placeholder="+91 98765 43210" />
               </Field>
-              <Field id="email" label="Email" error={errors.email}>
-                <input {...attrs("email")} type="email" autoComplete="email" />
+              <Field id="email" label="Work email" error={errors.email}>
+                <input {...attrs("email")} type="email" autoComplete="email" placeholder="aarav@company.com" />
               </Field>
-              <div className="field demo-full">
-                <label htmlFor="demo-teamSize">Team size</label>
-                <select {...attrs("teamSize")} defaultValue="">
-                  <option value="" disabled>Choose</option>
-                  {teamSizes.map((s) => <option key={s}>{s}</option>)}
-                </select>
+              <fieldset className="field demo-full demo-sizes" aria-describedby={errors.teamSize ? "demo-teamSize-error" : undefined}>
+                <legend>Team size</legend>
+                <div className="demo-size-grid">
+                  {teamSizes.map((s) => (
+                    <label key={s} className="demo-size-opt">
+                      <input type="radio" name="teamSize" value={s} />
+                      <span>{s}</span>
+                    </label>
+                  ))}
+                </div>
                 {errors.teamSize && <p id="demo-teamSize-error" className="field-error">{errors.teamSize}</p>}
-              </div>
+              </fieldset>
               <input className="hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-              <p className="demo-note">Add a phone number or an email address, or both.</p>
               {problem && <p className="field-error demo-problem" role="alert">{problem}</p>}
               <button type="submit" className="demo-submit" disabled={state === "sending"}>
-                {state === "sending" ? "Sending" : "Request walkthrough"}
+                <span>{state === "sending" ? "Sending request..." : "Request live walkthrough"}</span>
+                <i><Icon name="right" /></i>
               </button>
+              <p className="demo-note">Add a phone number or work email (or both). No credit card required.</p>
             </form>
-          </>
-        )}
+          )}
+        </div>
       </div>
     </dialog>
   );
