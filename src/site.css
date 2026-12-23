@@ -143,8 +143,10 @@ section.film { background: var(--parchment); color: var(--parchment); padding: c
 .film-lang button[aria-pressed="true"] { background: var(--pink); color: var(--ink); }
 .film-hud-bottom { position: absolute; z-index: 5; left: 0; right: 0; bottom: 0; padding: 48px clamp(14px, 2vw, 24px) clamp(10px, 1.4vw, 18px); background: linear-gradient(to top, rgb(10 10 9 / 0.86) 0%, rgb(10 10 9 / 0.42) 58%, transparent 100%); display: flex; flex-direction: column; gap: 10px; pointer-events: none; transition: opacity 0.3s ease; }
 .film-controls { display: flex; align-items: center; gap: 12px; pointer-events: auto; transition: opacity 0.3s ease; }
-.film-controls button { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; font-size: 1.0625rem; color: var(--parchment); transition: background 0.2s; }
+.film-controls button { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; font-size: 1.0625rem; color: var(--parchment); transition: background 0.2s, color 0.2s, border-color 0.2s, opacity 0.2s; }
 .film-controls button:hover { background: rgb(255 255 255 / 0.14); }
+.film-controls .film-cc { width: auto; height: 30px; padding: 0 9px; border-radius: 8px; border: 1.5px solid rgb(250 243 232 / 0.35); font: 700 0.72rem/1 var(--display); letter-spacing: 0.04em; opacity: 0.62; }
+.film-controls .film-cc[aria-pressed="true"] { border-color: var(--pink); background: rgb(245 184 219 / 0.16); color: var(--pink); opacity: 1; }
 .film-clock { font-size: 0.875rem; font-variant-numeric: tabular-nums; white-space: nowrap; color: rgb(250 243 232 / 0.82); }
 .film-seek { position: relative; flex: 1; min-width: 60px; display: flex; align-items: center; }
 .film-ticks { position: absolute; inset: 0; pointer-events: none; }

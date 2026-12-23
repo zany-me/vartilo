@@ -31,6 +31,7 @@ export function Film() {
   const [started, setStarted] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(false);
+  const [captionsOn, setCaptionsOn] = useState(true);
   const [cue, setCue] = useState(0);
   const [failed, setFailed] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
@@ -346,7 +347,7 @@ export function Film() {
               The film did not load. Check your connection and press Play again.
             </p>
           )}
-          {started && caption && (
+          {captionsOn && started && caption && (
             <p className="film-ribbon" lang={code}>
               <span key={`${lang}-${cue}`}>{caption}</span>
             </p>
@@ -373,6 +374,16 @@ export function Film() {
                 onChange={(e) => jump(Number(e.target.value))}
               />
             </div>
+            <button
+              type="button"
+              className="film-cc"
+              aria-pressed={captionsOn}
+              aria-label={captionsOn ? "Turn captions off" : "Turn captions on"}
+              title={captionsOn ? "Turn captions off" : "Turn captions on"}
+              onClick={() => setCaptionsOn((v) => !v)}
+            >
+              CC
+            </button>
             <button
               type="button"
               aria-label={muted ? "Turn sound on" : "Mute"}
