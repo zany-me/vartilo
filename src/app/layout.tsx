@@ -13,12 +13,12 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title,
   description,
-  authors: [{ name: "Vertilo" }],
+  authors: [{ name: "Vartilo" }],
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    siteName: "Vertilo",
+    siteName: "Vartilo",
     url: `${SITE_URL}/`,
     title,
     description,

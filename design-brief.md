@@ -1,4 +1,4 @@
-# Vertilo public site: design brief
+# Vartilo public site: design brief
 
 - Design read: sales leaders at Indian and global calling teams who need to understand the product quickly. Calm, warm, precise.
 - Concept spine: a product film you run by scrolling. The camera moves past real screens and lifts working parts off them.
@@ -13,4 +13,4 @@
 - Type (client): Plus Jakarta Sans display, DM Sans with tabular figures.
 - Section plan: split hero, cinema player, ticker, pinned 3D tour, filterable index, sticky card stack, accordion, full-bleed finale, footer.
 - Assets: 12 real screens, crops from those screens, two client films with their own subtitles. No invented screens. Features without a screen are text only.
-- CTAs: Launch CRM (nav), Launch Vertilo CRM with moving arrow disc (hero), dashed film link, underlined demo link, Open CRM pink pill (finale). All CRM links go to https://app.vertilo.tech/login.
+- CTAs: Launch CRM (nav), Launch Vartilo CRM with moving arrow disc (hero), dashed film link, underlined demo link, Open CRM pink pill (finale). All CRM links go to https://app.vartilo.tech/login.

@@ -8,7 +8,7 @@ const jsonLd = JSON.stringify({
   "@graph": [
     {
       "@type": "SoftwareApplication",
-      name: "Vertilo",
+      name: "Vartilo",
       url: `${SITE_URL}/`,
       applicationCategory: "BusinessApplication",
       operatingSystem: "Web, iOS, Android",

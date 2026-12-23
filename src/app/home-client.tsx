@@ -55,7 +55,7 @@ export function HomeClient() {
         <style>{".preloader{display:none!important}"}</style>
       </noscript>
       <div className="preloader" aria-hidden="true">
-        <p><LogoMark /> Vertilo</p>
+        <p><LogoMark /> Vartilo</p>
         <span className="preloader-bar"><i /></span>
       </div>
       <a className="skip" href="#film">Skip to the film</a>

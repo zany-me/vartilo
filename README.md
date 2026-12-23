@@ -1,6 +1,6 @@
-# Vertilo website
+# Vartilo website
 
-The public site for vertilo.tech. Built with Next.js (App Router), React 19, GSAP ScrollTrigger, and Lenis. Ready to deploy on Vercel.
+The public site for vartilo.tech. Built with Next.js (App Router), React 19, GSAP ScrollTrigger, and Lenis. Ready to deploy on Vercel.
 
 ## Run it on your computer
 
@@ -15,7 +15,7 @@ Needs Node.js 22 or newer.
 2. Import the repository in [Vercel](https://vercel.com/new) (Framework Preset: **Next.js** is detected automatically).
 3. Add environment variables in **Project Settings -> Environment Variables** (see `.env.example`):
    - `MONGODB_URI`
-   - `NEXT_PUBLIC_SITE_URL` (optional; defaults to Vercel's production domain or `https://vertilo.tech`)
+   - `NEXT_PUBLIC_SITE_URL` (optional; defaults to Vercel's production domain or `https://vartilo.tech`)
 4. Click **Deploy**.
 
 ## Where to change things

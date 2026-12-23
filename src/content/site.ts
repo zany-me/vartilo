@@ -1,5 +1,5 @@
 // All page copy and screen data. Boxes are [x, y, w, h] on a 1440 x 900 screen.
-export const CRM_URL = "https://app.vertilo.tech/login";
+export const CRM_URL = "https://app.vartilo.tech/login";
 export const SCREEN_W = 1440;
 export const SCREEN_H = 900;
 
@@ -44,7 +44,7 @@ export const chapters: Chapter[] = [
         title: "Every SIM, its signal and its limit",
         text: "See each GSM port live. Daily caps, hourly pacing and cooldown timers protect the line, and a shared pool takes over when one SIM needs rest.",
         screen: "telephony",
-        alt: "Vertilo Hardware and SIMs screen listing gateway sites, three SIMs with signal strength, and the daily cap policy",
+        alt: "Vartilo Hardware and SIMs screen listing gateway sites, three SIMs with signal strength, and the daily cap policy",
         lifts: [
           [856, 298, 555, 88],
           [856, 397, 555, 88],
@@ -74,7 +74,7 @@ export const chapters: Chapter[] = [
         title: "Pull leads in, or let them arrive",
         text: "REST and GraphQL connectors for Meta Lead Ads, Salesforce, HubSpot, Zoho, IndiaMART and custom ERPs. Map fields, preview before and after, and roll back in one click.",
         screen: "integrations",
-        alt: "Vertilo API clients and webhooks screen with active Meta Lead Ads and Salesforce connectors",
+        alt: "Vartilo API clients and webhooks screen with active Meta Lead Ads and Salesforce connectors",
         lifts: [
           [242, 438, 382, 105],
           [1028, 438, 382, 105],
@@ -84,7 +84,7 @@ export const chapters: Chapter[] = [
           { box: [223, 329, 698, 31], title: "Connector workspace", text: "Build pull connectors, receive signed webhooks, and review every sync run with its rollback." },
           { box: [833, 219, 291, 89], title: "Sync health", text: "See how many records synced and whether they all landed." },
           { box: [242, 660, 555, 215], title: "Scoped API keys", text: "Give each outside system its own key with only the access it needs. Rotate or revoke it at any time." },
-          { box: [869, 760, 520, 85], title: "Outgoing events", text: "Choose which events Vertilo sends to your other tools, such as a new lead or a finished call." },
+          { box: [869, 760, 520, 85], title: "Outgoing events", text: "Choose which events Vartilo sends to your other tools, such as a new lead or a finished call." },
         ],
       },
       {
@@ -93,7 +93,7 @@ export const chapters: Chapter[] = [
         title: "Your fields on every caller screen",
         text: "Pick from 12 field types or start with an industry pack. Change a field once and it updates the lead table, call screen, imports and API mapping.",
         screen: "fields",
-        alt: "Vertilo Lead Field Designer with schema version, governance presets and an add field form",
+        alt: "Vartilo Lead Field Designer with schema version, governance presets and an add field form",
         lifts: [
           [238, 457, 387, 124],
           [229, 345, 795, 30],
@@ -123,7 +123,7 @@ export const chapters: Chapter[] = [
         title: "The day, already in order",
         text: "Overdue follow-ups sit on top. Callers see their queue, today's timeline and the selected lead without changing screens.",
         screen: "overview",
-        alt: "Vertilo caller overview with calls placed, connected rate, a lead queue and today's timeline",
+        alt: "Vartilo caller overview with calls placed, connected rate, a lead queue and today's timeline",
         lifts: [
           [629, 178, 393, 175],
           [1057, 348, 354, 83],
@@ -141,7 +141,7 @@ export const chapters: Chapter[] = [
         title: "Find the right lead fast",
         text: "Filter by stage, priority, owner or any field you created. Duplicate detection helps two reps avoid chasing the same person.",
         screen: "leads",
-        alt: "Vertilo leads directory with pipeline totals, filters, custom columns and call buttons",
+        alt: "Vartilo leads directory with pipeline totals, filters, custom columns and call buttons",
         lifts: [
           [528, 219, 291, 120],
           [242, 709, 1168, 50],
@@ -159,7 +159,7 @@ export const chapters: Chapter[] = [
         title: "Click to call, right in the browser",
         text: "The call, script and lead details share one screen. Notes carry into wrap-up, and the call result is saved safely even if the internet drops.",
         screen: "softphone",
-        alt: "Vertilo browser softphone during a live call, beside lead details, a script cue and call notes",
+        alt: "Vartilo browser softphone during a live call, beside lead details, a script cue and call notes",
         lifts: [
           [47, 788, 754, 66],
           [870, 162, 530, 268],
@@ -177,9 +177,9 @@ export const chapters: Chapter[] = [
         id: "auto-dialer",
         tab: "Auto-Dialer",
         title: "Steady calling, with guardrails",
-        text: "Preview each lead with a short countdown, or run a progressive session. Vertilo checks DND, calling hours and SIM limits first.",
+        text: "Preview each lead with a short countdown, or run a progressive session. Vartilo checks DND, calling hours and SIM limits first.",
         screen: "auto-dialer",
-        alt: "Vertilo Auto-Dial Session Runner with session progress, preview countdown and the next leads in queue",
+        alt: "Vartilo Auto-Dial Session Runner with session progress, preview countdown and the next leads in queue",
         lifts: [
           [223, 269, 291, 106],
           [958, 476, 449, 117],
@@ -209,7 +209,7 @@ export const chapters: Chapter[] = [
         title: "Listen, whisper or barge",
         text: "Listen quietly. Whisper so only your rep hears you. Barge to join the customer conversation. Every use is recorded in the audit trail.",
         screen: "team-board",
-        alt: "Vertilo Realtime Team Board showing a rep on a call with Listen, Whisper and Barge buttons",
+        alt: "Vartilo Realtime Team Board showing a rep on a call with Listen, Whisper and Barge buttons",
         lifts: [
           [242, 620, 759, 129],
           [699, 635, 287, 36],
@@ -228,7 +228,7 @@ export const chapters: Chapter[] = [
         title: "Five charts and a plain question",
         text: "Track calls, campaigns, funnels, team quality and breaks. Ask your data a question, build your own report, or schedule an export.",
         screen: "reports",
-        alt: "Vertilo reports screen with alerts, total calls, conversions, voice quality and four chart cards",
+        alt: "Vartilo reports screen with alerts, total calls, conversions, voice quality and four chart cards",
         lifts: [
           [223, 494, 294, 86],
           [427, 665, 190, 118],
@@ -248,7 +248,7 @@ export const chapters: Chapter[] = [
     short: "Meetings & AI",
     title: "Meet, sketch and ask. Same place.",
     story:
-      "Run the daily sales huddle, plan on a shared board, and ask which callbacks are overdue without leaving Vertilo.",
+      "Run the daily sales huddle, plan on a shared board, and ask which callbacks are overdue without leaving Vartilo.",
     accent: "#B6CAEB",
     shape: "blob",
     shots: [
@@ -258,7 +258,7 @@ export const chapters: Chapter[] = [
         title: "Your sales huddle, built in",
         text: "The host admits or denies each guest. Share your screen to compare sales with targets, run a poll, and agree in chat.",
         screen: "meeting-room",
-        alt: "Vertilo group meeting with two participants and an Admit or Deny prompt for a waiting guest",
+        alt: "Vartilo group meeting with two participants and an Admit or Deny prompt for a waiting guest",
         lifts: [
           [526, 61, 388, 52],
           [528, 853, 346, 36],
@@ -276,7 +276,7 @@ export const chapters: Chapter[] = [
         title: "Decide who does what, together",
         text: "Draw, add sticky notes and use a template on one shared canvas. Export the board when the plan is clear.",
         screen: "whiteboard",
-        alt: "Vertilo collaborative whiteboard inside a meeting with two sticky notes",
+        alt: "Vartilo collaborative whiteboard inside a meeting with two sticky notes",
         lifts: [
           [48, 181, 353, 29],
           [33, 116, 1132, 41],
@@ -290,11 +290,11 @@ export const chapters: Chapter[] = [
       },
       {
         id: "copilot",
-        tab: "Vertilo AI",
+        tab: "Vartilo AI",
         title: "Ask what to do next",
         text: "Try \"Prioritize overdue follow-ups\" and get names, times and a next step. Admins decide who can use the assistant.",
         screen: "copilot",
-        alt: "Vertilo shift assistant open over the phonebook, listing three priority callbacks",
+        alt: "Vartilo shift assistant open over the phonebook, listing three priority callbacks",
         lifts: [[1024, 335, 394, 486]],
         hotspots: [
           { box: [1068, 505, 336, 163], title: "A useful answer", text: "Three priority callbacks, who they are and when they are due, with buttons to act on it." },
@@ -380,7 +380,7 @@ export const facts = [
   "12-Type Dynamic Field Designer",
   "Offline-Safe Dispositions",
   "Built-in Meetings & Whiteboard",
-  "Vertilo AI Copilot",
+  "Vartilo AI Copilot",
   "16 Live Workspace Themes",
   "iOS & Android App",
 ];
@@ -392,7 +392,7 @@ export const filmChapters: [number, string, string][] = [
   [50.42, "0:50", "Click-to-Call & SMS"],
   [63.97, "1:03", "Listen / Whisper / Barge"],
   [84.53, "1:24", "Meetings & Whiteboard"],
-  [101.16, "1:41", "Vertilo AI"],
+  [101.16, "1:41", "Vartilo AI"],
 ];
 
 export const moduleGroups = ["Calling", "Leads", "Coaching", "Teamwork", "Control"] as const;
@@ -414,7 +414,7 @@ export const modules: { name: string; text: string; group: (typeof moduleGroups)
   { name: "Break control", text: "Planned breaks with a reason and timer.", group: "Coaching" },
   { name: "Video meetings", text: "Lobby, screen share, polls and chat.", group: "Teamwork", screen: "meeting-room" },
   { name: "Whiteboard", text: "Draw and pin notes during a meeting.", group: "Teamwork", screen: "whiteboard" },
-  { name: "Vertilo AI", text: "Ask about callbacks, leads and your shift.", group: "Teamwork", screen: "copilot" },
+  { name: "Vartilo AI", text: "Ask about callbacks, leads and your shift.", group: "Teamwork", screen: "copilot" },
   { name: "Support desk", text: "Call-linked tickets with response timers.", group: "Teamwork" },
   { name: "Hierarchy builder", text: "Teams and reporting lines by drag and drop.", group: "Control" },
   { name: "Roles & policies", text: "Access rules for every role and field.", group: "Control" },
@@ -478,7 +478,7 @@ export const faqs: [string, string][] = [
     "The result and notes are held on the device and sent when the connection returns. The browser uses IndexedDB. The mobile app uses an encrypted SQLCipher database. A live call still needs a connection.",
   ],
   [
-    "How does Vertilo handle DND and calling hours?",
+    "How does Vartilo handle DND and calling hours?",
     "Numbers on your DND list are blocked before dialing. Calls are also held outside your calling window and on the holidays you add. Your company stays responsible for consent and for the rules that apply to your campaigns.",
   ],
   [

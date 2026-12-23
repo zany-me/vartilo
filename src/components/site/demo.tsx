@@ -106,7 +106,7 @@ export function DemoModal({ onClose }: { onClose: () => void }) {
         ) : (
           <>
             <h2 id="demo-title">Book a live walkthrough</h2>
-            <p>See Vertilo with your own calling setup in mind.</p>
+            <p>See Vartilo with your own calling setup in mind.</p>
             <form ref={form} onSubmit={submit} noValidate>
               <Field id="name" label="Your name" error={errors.name}>
                 <input {...attrs("name")} autoComplete="name" />

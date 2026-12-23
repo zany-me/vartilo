@@ -26,7 +26,7 @@ export const cues: Record<"en" | "hi", Cue[]> = {
     [
       15.43,
       17.42,
-      "Meet Vertilo."
+      "Meet Vartilo."
     ],
     [
       17.52,
@@ -116,7 +116,7 @@ export const cues: Record<"en" | "hi", Cue[]> = {
     [
       84.53,
       89.17,
-      "HR can schedule daily sales reviews inside Vertilo."
+      "HR can schedule daily sales reviews inside Vartilo."
     ],
     [
       89.28,
@@ -146,7 +146,7 @@ export const cues: Record<"en" | "hi", Cue[]> = {
     [
       103.48,
       106.93,
-      "Ask Vertilo AI to show overdue callbacks."
+      "Ask Vartilo AI to show overdue callbacks."
     ],
     [
       107.03,
@@ -198,7 +198,7 @@ export const cues: Record<"en" | "hi", Cue[]> = {
     [
       15.79,
       17.42,
-      "Miliye Vertilo se."
+      "Miliye Vartilo se."
     ],
     [
       17.52,
@@ -288,7 +288,7 @@ export const cues: Record<"en" | "hi", Cue[]> = {
     [
       84.53,
       89.17,
-      "HR ab Vertilo mein hi daily sales meeting rakh sakta hai."
+      "HR ab Vartilo mein hi daily sales meeting rakh sakta hai."
     ],
     [
       89.28,
@@ -318,7 +318,7 @@ export const cues: Record<"en" | "hi", Cue[]> = {
     [
       103.48,
       106.93,
-      "Vertilo AI se poochhiye, kaun se callback pending hain?"
+      "Vartilo AI se poochhiye, kaun se callback pending hain?"
     ],
     [
       107.03,

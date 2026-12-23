@@ -17,8 +17,8 @@ export function Nav() {
   const [open, setOpen] = useState(false);
   return (
     <header className={open ? "nav open" : "nav"}>
-      <a href="#top" className="brand" aria-label="Vertilo, back to top">
-        <LogoMark /> Vertilo
+      <a href="#top" className="brand" aria-label="Vartilo, back to top">
+        <LogoMark /> Vartilo
       </a>
       <nav id="site-menu" aria-label="Main" onClick={() => setOpen(false)}>
         {links.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
@@ -52,7 +52,7 @@ export function Hero() {
           <div className="hero-actions">
             <div className="hero-rise">
               <a className="hero-launch" href={CRM_URL} data-magnetic="" data-cursor="Open CRM">
-                Launch Vertilo CRM <i><Icon name="right" /></i>
+                Launch Vartilo CRM <i><Icon name="right" /></i>
               </a>
             </div>
             <div className="hero-rise">
@@ -72,7 +72,7 @@ export function Hero() {
                 width="1600"
                 height="1000"
                 fetchPriority="high"
-                alt="Vertilo caller workspace showing calls placed, connected rate, the lead queue and today's timeline"
+                alt="Vartilo caller workspace showing calls placed, connected rate, the lead queue and today's timeline"
               />
               <img className="hero-layer hero-call" src="/crops/call.webp" width="902" height="533" alt="Live call with Ananya Deshmukh through SIM-01" />
               <img className="hero-layer hero-sim" src="/crops/sim.webp" width="617" height="98" alt="Airtel Business SIM, active, 64 of 120 calls today" />
@@ -149,7 +149,7 @@ export function Roles() {
                 <ul>{r.points.map((p) => <li key={p}>{p}</li>)}</ul>
               </div>
               {r.screen ? (
-                <img src={`/screens/${r.screen}.webp`} width="1600" height="1000" loading="lazy" alt={`${r.name} workspace in Vertilo`} />
+                <img src={`/screens/${r.screen}.webp`} width="1600" height="1000" loading="lazy" alt={`${r.name} workspace in Vartilo`} />
               ) : (
                 <Shape name={r.shape} />
               )}
@@ -185,13 +185,13 @@ export function Finale() {
         <Shape name="blob" />
         <Kinetic id="finale-title" lines={["More Features.", "One Platform.", "Zero SIM Swaps."]} />
         <div className="finale-actions">
-          <a href={CRM_URL} data-magnetic="" data-cursor="Open CRM">Open CRM <span>app.vertilo.tech</span></a>
+          <a href={CRM_URL} data-magnetic="" data-cursor="Open CRM">Open CRM <span>app.vartilo.tech</span></a>
           <button type="button" onClick={openDemo}>Book a Live Walkthrough</button>
         </div>
       </section>
       <footer className="footer">
         <div className="footer-inner">
-          <p className="footer-brand"><LogoMark /> Vertilo</p>
+          <p className="footer-brand"><LogoMark /> Vartilo</p>
           <nav aria-label="Footer">
             <h2>Explore</h2>
             {links.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
@@ -203,8 +203,8 @@ export function Finale() {
             <a href={CRM_URL}>Line status (sign in)</a>
           </div>
           <dl>
-            <div><dt>vertilo.tech</dt><dd>The public site you are reading</dd></div>
-            <div><dt>app.vertilo.tech</dt><dd>The CRM your team signs in to</dd></div>
+            <div><dt>vartilo.tech</dt><dd>The public site you are reading</dd></div>
+            <div><dt>app.vartilo.tech</dt><dd>The CRM your team signs in to</dd></div>
           </dl>
         </div>
       </footer>
