@@ -18,6 +18,11 @@ const STREAM: Record<Lang, string> = {
   en: `${CDN}/da3a062e-5ae9-4538-9c1f-4569bc581d6f.mp4`,
   hi: `${CDN}/359340f0-a291-47e1-81ab-fe8cac2117d4.mp4`,
 };
+const MOBILE_STREAM: Record<Lang, string> = {
+  en: "/film/en-mobile.mp4",
+  hi: "/film/hi-mobile.mp4",
+};
+const MOBILE_QUERY = "(max-width: 767px)";
 const DURATION = 120;
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
@@ -28,14 +33,27 @@ export function Film() {
   const [muted, setMuted] = useState(false);
   const [cue, setCue] = useState(0);
   const [failed, setFailed] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
   const frame = useRef<HTMLDivElement>(null);
   const seek = useRef<HTMLInputElement>(null);
   const stamp = useRef<HTMLSpanElement>(null);
   const videos = useRef<Record<Lang, HTMLVideoElement | null>>({ en: null, hi: null });
   const langRef = useRef<Lang>("en");
+  const isMobileRef = useRef(false);
   const startedRef = useRef(false);
   const position = useRef(0);
   const backup = useRef<Partial<Record<Lang, string>>>({});
+
+  useEffect(() => {
+    const mq = window.matchMedia(MOBILE_QUERY);
+    const update = () => {
+      isMobileRef.current = mq.matches;
+      setIsMobile(mq.matches);
+    };
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   useEffect(() => {
     const held = backup.current;
@@ -150,6 +168,10 @@ export function Film() {
   };
 
   const loadBackup = async (id: Lang) => {
+    if (isMobileRef.current) {
+      if (langRef.current === id) setFailed(true);
+      return;
+    }
     const known = backup.current[id];
     if (known !== undefined) {
       // An empty value means the backup is still loading.
@@ -276,7 +298,7 @@ export function Film() {
               ref={(el) => {
                 videos.current[l.id] = el;
               }}
-              src={STREAM[l.id]}
+              src={isMobile ? MOBILE_STREAM[l.id] : STREAM[l.id]}
               className={lang === l.id ? "front" : ""}
               preload={l.id === "en" ? "metadata" : "none"}
               playsInline
