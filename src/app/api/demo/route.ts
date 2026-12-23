@@ -1,10 +1,10 @@
 import { NextResponse, type NextRequest } from "next/server";
 
 import { demoSchema } from "@/lib/demo-schema";
+import { getMongoClient } from "@/lib/mongodb";
 
 const HOURLY_LIMIT = 5;
 const ONE_HOUR_MS = 60 * 60 * 1000;
-const recentRequests = new Map<string, number[]>();
 
 async function visitorKey(request: NextRequest) {
   const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
@@ -32,17 +32,35 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ ok: true });
   }
 
-  const key = await visitorKey(request);
-  const now = Date.now();
-  const recent = (recentRequests.get(key) ?? []).filter((ts) => now - ts < ONE_HOUR_MS);
-  if (recent.length >= HOURLY_LIMIT) {
-    recentRequests.set(key, recent);
-    return NextResponse.json({ ok: false, reason: "limit" }, { status: 429 });
+  try {
+    const client = await getMongoClient();
+    const db = client.db();
+    const collection = db.collection("demo_requests");
+
+    const key = await visitorKey(request);
+    const oneHourAgo = new Date(Date.now() - ONE_HOUR_MS);
+    const recentCount = await collection.countDocuments({
+      visitorKey: key,
+      createdAt: { $gte: oneHourAgo },
+    });
+
+    if (recentCount >= HOURLY_LIMIT) {
+      return NextResponse.json({ ok: false, reason: "limit" }, { status: 429 });
+    }
+
+    await collection.insertOne({
+      name: parsed.data.name,
+      company: parsed.data.company,
+      teamSize: parsed.data.teamSize,
+      phone: parsed.data.phone || null,
+      email: parsed.data.email || null,
+      visitorKey: key,
+      createdAt: new Date(),
+    });
+
+    return NextResponse.json({ ok: true });
+  } catch (error) {
+    console.error("demo request failed", error instanceof Error ? error.message : "unknown");
+    return NextResponse.json({ ok: false, reason: "unavailable" }, { status: 503 });
   }
-
-  recent.push(now);
-  recentRequests.set(key, recent);
-
-  return NextResponse.json({ ok: true });
 }
-

@@ -1,5 +1,5 @@
 // All page copy and screen data. Boxes are [x, y, w, h] on a 1440 x 900 screen.
-export const CRM_URL = "https://app.vartilo.tech/login";
+export const PHONE_DISPLAY = "+91 8506087559";
 export const SCREEN_W = 1440;
 export const SCREEN_H = 900;
 

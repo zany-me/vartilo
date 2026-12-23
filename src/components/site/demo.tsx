@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 
-import { demoLanguages, demoSchema, teamSizes, type DemoInput } from "@/lib/demo-schema";
+import { demoSchema, teamSizes, type DemoInput } from "@/lib/demo-schema";
 import { Icon } from "./marks";
 import { useUi } from "./ui";
 
@@ -48,7 +48,7 @@ export function DemoModal({ onClose }: { onClose: () => void }) {
       });
       if (!values.phone.trim() && !values.email.trim()) next.phone ??= "Add a phone number or an email address.";
       setErrors(next);
-      const first = ["name", "company", "teamSize", "phone", "email", "language"].find((k) => next[k]);
+      const first = ["name", "company", "teamSize", "phone", "email"].find((k) => next[k]);
       form.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
       return;
     }
@@ -120,21 +120,14 @@ export function DemoModal({ onClose }: { onClose: () => void }) {
               <Field id="email" label="Email" error={errors.email}>
                 <input {...attrs("email")} type="email" autoComplete="email" />
               </Field>
-              <Field id="teamSize" label="Team size" error={errors.teamSize}>
+              <div className="field demo-full">
+                <label htmlFor="demo-teamSize">Team size</label>
                 <select {...attrs("teamSize")} defaultValue="">
                   <option value="" disabled>Choose</option>
                   {teamSizes.map((s) => <option key={s}>{s}</option>)}
                 </select>
-              </Field>
-              <fieldset className="field demo-lang">
-                <legend>Preferred language</legend>
-                {demoLanguages.map((l, i) => (
-                  <label key={l}>
-                    <input type="radio" name="language" value={l} defaultChecked={i === 0} />
-                    <span>{l}</span>
-                  </label>
-                ))}
-              </fieldset>
+                {errors.teamSize && <p id="demo-teamSize-error" className="field-error">{errors.teamSize}</p>}
+              </div>
               <input className="hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
               <p className="demo-note">Add a phone number or an email address, or both.</p>
               {problem && <p className="field-error demo-problem" role="alert">{problem}</p>}

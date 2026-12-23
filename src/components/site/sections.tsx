@@ -1,6 +1,6 @@
 import { useState, type CSSProperties } from "react";
 
-import { CRM_URL, facts, faqs, moduleGroups, modules, roles, type ShapeName } from "@/content/site";
+import { facts, faqs, moduleGroups, modules, PHONE_DISPLAY, roles, type ShapeName } from "@/content/site";
 import { Icon, Kinetic, LogoMark, Shape } from "./marks";
 import { useUi } from "./ui";
 
@@ -22,11 +22,10 @@ export function Nav() {
       </a>
       <nav id="site-menu" aria-label="Main" onClick={() => setOpen(false)}>
         {links.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
-        <button type="button" onClick={openDemo}>Book Demo</button>
       </nav>
-      <a className="nav-cta" href={CRM_URL} data-magnetic="" data-cursor="Open CRM">
-        Launch CRM <Icon name="out" />
-      </a>
+      <button type="button" className="nav-cta" onClick={openDemo} data-magnetic="" data-cursor="Book Demo">
+        Book Demo
+      </button>
       <button type="button" className="nav-toggle" aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen(!open)}>
         {open ? "Close" : "Menu"}
       </button>
@@ -51,14 +50,13 @@ export function Hero() {
           </p>
           <div className="hero-actions">
             <div className="hero-rise">
-              <a className="hero-launch" href={CRM_URL} data-magnetic="" data-cursor="Open CRM">
-                Launch Vartilo CRM <i><Icon name="right" /></i>
-              </a>
+              <button type="button" className="hero-launch" onClick={openDemo} data-magnetic="" data-cursor="Book Demo">
+                Book Live Demo <i><Icon name="right" /></i>
+              </button>
             </div>
             <div className="hero-rise">
               <a className="hero-film" href="#film">Watch 2-Min Film <Icon name="down" /></a>
             </div>
-            <button type="button" className="hero-demo hero-rise" onClick={openDemo}>Book Live Demo</button>
           </div>
         </div>
         <div className="hero-view">
@@ -185,8 +183,9 @@ export function Finale() {
         <Shape name="blob" />
         <Kinetic id="finale-title" lines={["More Features.", "One Platform.", "Zero SIM Swaps."]} />
         <div className="finale-actions">
-          <a href={CRM_URL} data-magnetic="" data-cursor="Open CRM">Open CRM <span>app.vartilo.tech</span></a>
-          <button type="button" onClick={openDemo}>Book a Live Walkthrough</button>
+          <button type="button" className="finale-primary" onClick={openDemo} data-magnetic="" data-cursor="Book Demo">
+            Book a Live Walkthrough
+          </button>
         </div>
       </section>
       <footer className="footer">
@@ -196,15 +195,12 @@ export function Finale() {
             <h2>Explore</h2>
             {links.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
           </nav>
-          <div>
-            <h2>Your workspace</h2>
-            <a href={CRM_URL}>Sign In</a>
-            <a href={CRM_URL}>Support Desk (sign in)</a>
-            <a href={CRM_URL}>Line status (sign in)</a>
-          </div>
           <dl>
+            <div>
+              <dt>Phone</dt>
+              <dd>{PHONE_DISPLAY}</dd>
+            </div>
             <div><dt>vartilo.tech</dt><dd>The public site you are reading</dd></div>
-            <div><dt>app.vartilo.tech</dt><dd>The CRM your team signs in to</dd></div>
           </dl>
         </div>
       </footer>

@@ -1,7 +1,6 @@
 import { z } from "zod";
 
 export const teamSizes = ["1 to 10", "11 to 50", "51 to 200", "More than 200"] as const;
-export const demoLanguages = ["English", "Hinglish"] as const;
 
 export const demoSchema = z
   .object({
@@ -18,7 +17,6 @@ export const demoSchema = z
       .trim()
       .max(200, "Enter a valid email address.")
       .refine((v) => v === "" || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v), "Enter a valid email address."),
-    language: z.enum(demoLanguages, { error: "Choose a language." }),
     website: z.string().max(200).optional(),
   })
   .refine((v) => v.phone !== "" || v.email !== "", {
