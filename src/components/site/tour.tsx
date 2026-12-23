@@ -139,6 +139,14 @@ export function Tour() {
   const { shot: active, motion, openInspect } = useUi();
   return (
     <section className="tour" id="tour" aria-label="Product tour in six chapters">
+      <nav className="tour-jump" aria-label="Jump to chapter">
+        {chapters.map((c, ci) => (
+          <a key={c.n} href={`#ch-${ci + 1}`} style={{ "--acc": c.accent } as CSSProperties}>
+            <b>{c.n}</b>
+            <span>{c.short}</span>
+          </a>
+        ))}
+      </nav>
       <div className="tour-pin">
         <div className="tour-dark" aria-hidden="true" />
         {chapters.map((c, ci) => (
