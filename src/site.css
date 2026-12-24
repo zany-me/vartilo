@@ -359,8 +359,7 @@ html.film.in-tour .rail { transform: translate(0, -50%); visibility: visible; tr
 
 /* Finale and footer */
 .finale { position: relative; z-index: 1; overflow: hidden; background: var(--charcoal); color: var(--parchment); padding: clamp(64px, 14vh, 200px) var(--gutter); }
-.finale-pattern { position: absolute; width: min(62vw, 760px); right: -8%; top: 4%; pointer-events: none; will-change: transform; }
-.finale-pattern g { transform-box: fill-box; transform-origin: center; will-change: transform; }
+.finale-pattern { position: absolute; width: min(62vw, 760px); right: -8%; top: 4%; pointer-events: none; }
 .finale h2 { position: relative; font-size: clamp(2.15rem, 7.6vw, 8.25rem); font-weight: 800; line-height: 0.98; }
 .finale h2 .k-line { will-change: transform; }
 .finale-actions { position: relative; display: flex; flex-wrap: wrap; gap: 14px; margin-top: 52px; will-change: transform; }
