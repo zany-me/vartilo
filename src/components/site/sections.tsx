@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from "react";
 
 import { facts, faqs, moduleGroups, modules, PHONE_DISPLAY, roles, type ShapeName } from "@/content/site";
+import { useTheme } from "@/lib/theme";
 import { Icon, Kinetic, Shape } from "./marks";
 import { useUi } from "./ui";
 
@@ -14,15 +15,32 @@ const links = [
 
 export function Nav() {
   const { openDemo } = useUi();
+  const { theme, mounted, toggleTheme } = useTheme();
   const [open, setOpen] = useState(false);
+  const isDark = mounted && theme === "dark";
   return (
     <header className={open ? "nav open" : "nav"}>
       <a href="#top" className="brand" aria-label="Vartilo, back to top">
-        <img src="/vartilo-icon.svg" alt="" width="28" height="24" /> Vartilo
+        <img
+          src={isDark ? "/vartilo-icon-pink.svg" : "/vartilo-icon.svg"}
+          alt=""
+          width="28"
+          height="24"
+        />{" "}
+        Vartilo
       </a>
       <nav id="site-menu" aria-label="Main" onClick={() => setOpen(false)}>
         {links.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
       </nav>
+      <button
+        type="button"
+        className="nav-theme"
+        onClick={toggleTheme}
+        aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+        title={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      >
+        <Icon name={isDark ? "sun" : "moon"} />
+      </button>
       <button type="button" className="nav-cta" onClick={openDemo} data-magnetic="" data-cursor="Book Demo">
         Book Demo
       </button>
@@ -197,7 +215,27 @@ export function Finale() {
   return (
     <>
       <section className="finale" aria-labelledby="finale-title">
-        <Shape name="blob" />
+        <svg className="finale-pattern" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+          <g className="finale-ring-outer">
+            <path
+              fill="#22201d"
+              d="M200 18 C220 18 232 42 250 48 C268 54 291 38 307 50 C323 62 318 89 330 105 C342 121 369 121 375 140 C381 159 361 178 361 200 C361 222 381 241 375 260 C369 279 342 279 330 295 C318 311 323 338 307 350 C291 362 268 346 250 352 C232 358 220 382 200 382 C180 382 168 358 150 352 C132 346 109 362 93 350 C77 338 82 311 70 295 C58 279 31 279 25 260 C19 241 39 222 39 200 C39 178 19 159 25 140 C31 121 58 121 70 105 C82 89 77 62 93 50 C109 38 132 54 150 48 C168 42 180 18 200 18 Z"
+            />
+          </g>
+          <g className="finale-ring-mid">
+            <path
+              fill="#191816"
+              d="M200 72 L226 138 L292 108 L262 174 L328 200 L262 226 L292 292 L226 262 L200 328 L174 262 L108 292 L138 226 L72 200 L138 174 L108 108 L174 138 Z"
+            />
+          </g>
+          <g className="finale-ring-core">
+            <path
+              fill="#272420"
+              d="M200 132 C214 166 234 186 268 200 C234 214 214 234 200 268 C186 234 166 214 132 200 C166 186 186 166 200 132 Z"
+            />
+            <circle cx="200" cy="200" r="18" fill="#171614" />
+          </g>
+        </svg>
         <Kinetic id="finale-title" lines={["More Features.", "One Platform.", "Zero SIM Swaps."]} />
         <div className="finale-actions">
           <button type="button" className="finale-primary" onClick={openDemo} data-magnetic="" data-cursor="Book Demo">
@@ -206,6 +244,24 @@ export function Finale() {
         </div>
       </section>
       <footer className="footer">
+        <div className="footer-talk-wrap">
+          <button
+            type="button"
+            className="footer-talk"
+            onClick={openDemo}
+            data-cursor="Book Demo"
+          >
+            <span>Let&apos;s Talk</span>
+            <img
+              className="footer-ghost"
+              src="/ghost-talk.svg"
+              alt=""
+              width="120"
+              height="129"
+              loading="lazy"
+            />
+          </button>
+        </div>
         <div className="footer-inner">
           <p className="footer-brand"><img src="/vartilo-icon-pink.svg" alt="" width="48" height="41" /> Vartilo</p>
           <nav aria-label="Footer">
@@ -219,6 +275,12 @@ export function Finale() {
             </div>
             <div><dt>vartilo.tech</dt><dd>The public site you are reading</dd></div>
           </dl>
+        </div>
+        <div className="footer-marks" aria-hidden="true">
+          <img src="/vartilo-icon-pink.svg" alt="" width="22" height="19" loading="lazy" />
+          <img src="/vartilo-icon-olive.svg" alt="" width="22" height="19" loading="lazy" />
+          <img src="/vartilo-icon-yellow.svg" alt="" width="22" height="19" loading="lazy" />
+          <img src="/vartilo-icon-sky-blue.svg" alt="" width="22" height="19" loading="lazy" />
         </div>
       </footer>
     </>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 280" fill="none">
+  <!-- Floating ground shadow -->
+  <ellipse cx="118" cy="260" rx="56" ry="6.5" fill="#C9C5D6" fill-opacity="0.38"/>
+
+  <!-- Left sparkles -->
+  <path d="M58 28 L61.5 36.5 L70 40 L61.5 43.5 L58 52 L54.5 43.5 L46 40 L54.5 36.5 Z" fill="#F6B26B"/>
+  <path d="M43 49 L45 53 L49 55 L45 57 L43 61 L41 57 L37 55 L41 53 Z" fill="#F6B26B"/>
+  <circle cx="76" cy="24" r="3.2" fill="#A68BC6"/>
+  <path d="M31 106 L33.5 111.5 L39 114 L33.5 116.5 L31 122 L28.5 116.5 L23 114 L28.5 111.5 Z" fill="#9E82BF"/>
+
+  <!-- Right sparkles -->
+  <path d="M214 66 L217.5 72 L224 73.5 L219 78 L220 84.5 L214 81.5 L208 84.5 L209 78 L204 73.5 L210.5 72 Z" fill="#A68BC6"/>
+  <path d="M217 92 L219 96 L223 98 L219 100 L217 104 L215 100 L211 98 L215 96 Z" fill="#9E82BF"/>
+  <circle cx="202" cy="172" r="3" fill="#F6B26B"/>
+
+  <!-- Left waving arm -->
+  <path d="M68 86 C56 71 42 74 44 92 C46 105 55 116 64 123" fill="#FFF8F6" stroke="#383440" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M49 85 C48 96 55 108 62 115" stroke="#DCD8E8" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Main ghost body -->
+  <path d="M67 86 C74 36 112 18 148 27 C184 36 198 69 194 114 C205 110 218 106 218 118 C218 128 202 140 187 146 C179 178 171 206 164 226 C159 238 147 240 137 235 C127 230 123 238 114 235 C104 232 103 220 93 218 C82 216 74 224 64 218 C54 212 58 197 49 191 C39 185 30 187 24 176 C19 166 25 154 35 148 C48 139 60 124 67 86 Z" fill="#FFF8F6"/>
+
+  <!-- Soft shading along right side & bottom folds -->
+  <path d="M168 38 C186 52 194 78 190 116 C199 113 211 111 214 117 C214 125 198 137 183 144 C175 178 167 206 161 224 C157 234 147 237 139 233 C149 214 162 178 171 142 C180 138 192 130 198 122 C187 123 180 121 178 116 C183 84 180 56 168 38 Z" fill="#DDD9E8"/>
+  <path d="M27 166 C34 178 44 177 54 185 C63 193 61 207 71 213 C81 219 90 211 101 214 C112 217 113 229 124 232 C133 235 142 230 150 233 C141 239 128 237 118 234 C106 230 103 219 92 217 C81 215 73 222 63 216 C53 210 57 196 48 190 C38 184 29 186 24 175 C22 171 24 168 27 166 Z" fill="#D5D1E4"/>
+  <!-- Subtle inner crease curves -->
+  <path d="M40 163 C54 157 68 148 79 138" stroke="#ECE6F2" stroke-width="6" stroke-linecap="round"/>
+  <path d="M84 202 C95 191 106 178 114 164" stroke="#ECE6F2" stroke-width="6" stroke-linecap="round"/>
+  <path d="M126 218 C134 203 142 187 148 170" stroke="#ECE6F2" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Forehead specular highlight -->
+  <ellipse cx="116" cy="40" rx="14" ry="6" transform="rotate(-24 116 40)" fill="#FFFFFF"/>
+
+  <!-- Main crisp outline -->
+  <path d="M67 86 C74 36 112 18 148 27 C184 36 198 69 194 114 C205 110 218 106 218 118 C218 128 202 140 187 146 C179 178 171 206 164 226 C159 238 147 240 137 235 C127 230 123 238 114 235 C104 232 103 220 93 218 C82 216 74 224 64 218 C54 212 58 197 49 191 C39 185 30 187 24 176 C19 166 25 154 35 148 C48 139 60 124 67 86 Z" stroke="#383440" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Inner wavy hem edge -->
+  <path d="M29 160 C34 174 44 175 54 182 C64 189 63 203 73 209 C83 215 92 207 103 211 C114 215 117 226 127 230" stroke="#383440" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Left eye -->
+  <circle cx="104" cy="79" r="10.5" fill="#383440"/>
+  <circle cx="108" cy="75" r="3.6" fill="#FFFFFF"/>
+  <circle cx="100" cy="83" r="1.6" fill="#FFFFFF"/>
+
+  <!-- Right eye -->
+  <circle cx="151" cy="90" r="10.5" fill="#383440"/>
+  <circle cx="155" cy="86" r="3.6" fill="#FFFFFF"/>
+  <circle cx="147" cy="94" r="1.6" fill="#FFFFFF"/>
+
+  <!-- Rosy cheeks -->
+  <ellipse cx="90" cy="94" rx="10" ry="5.2" transform="rotate(14 90 94)" fill="#F4A6AF"/>
+  <ellipse cx="157" cy="108" rx="10" ry="5.2" transform="rotate(14 157 108)" fill="#F4A6AF"/>
+
+  <!-- Happy smiling mouth + pink tongue -->
+  <path d="M115 93 C119 92 122 95 126 96 C130 97 133 95 136 97 C138 105 131 114 122 112 C114 110 111 101 115 93 Z" fill="#383440"/>
+  <path d="M117 104 C121 101 127 102 130 106 C127 111 120 111 117 104 Z" fill="#F4A6AF"/>
+</svg>
+

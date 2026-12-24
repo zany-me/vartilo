@@ -217,6 +217,52 @@ export function startMotion(onShot: (index: number) => void): MotionApi {
         scrollTrigger: { trigger: el, start: "top 88%", once: true },
       });
     });
+
+    // Multi-layer parallax & counter-rotating solid pattern for Finale
+    const finale = document.querySelector<HTMLElement>(".finale");
+    if (finale) {
+      const finalePattern = finale.querySelector<SVGElement>(".finale-pattern");
+      const ringOuter = finale.querySelector<SVGGElement>(".finale-ring-outer");
+      const ringMid = finale.querySelector<SVGGElement>(".finale-ring-mid");
+      const ringCore = finale.querySelector<SVGGElement>(".finale-ring-core");
+      const finaleLines = gsap.utils.toArray<HTMLElement>(".finale h2 .k-line");
+      const finaleActions = finale.querySelector<HTMLElement>(".finale-actions");
+      const finaleTl = gsap.timeline({
+        defaults: { ease: "none" },
+        scrollTrigger: {
+          trigger: finale,
+          start: "top bottom",
+          end: "bottom top",
+          scrub: 0.85,
+          invalidateOnRefresh: true,
+        },
+      });
+      if (finalePattern) {
+        finaleTl.fromTo(finalePattern, { yPercent: -18, scale: 0.92 }, { yPercent: 18, scale: 1.06 }, 0);
+      }
+      if (ringOuter) {
+        finaleTl.fromTo(ringOuter, { rotation: -24 }, { rotation: 36 }, 0);
+      }
+      if (ringMid) {
+        finaleTl.fromTo(ringMid, { rotation: 36, scale: 0.9 }, { rotation: -44, scale: 1.08 }, 0);
+      }
+      if (ringCore) {
+        finaleTl.fromTo(ringCore, { rotation: -45, scale: 0.86 }, { rotation: 65, scale: 1.12 }, 0);
+      }
+      const lineOffsets: [number, number, number, number][] = [
+        [-3.5, 2.5, 28, -18],
+        [4.5, -3.5, 44, -26],
+        [-2.5, 3.5, 60, -34],
+      ];
+      finaleLines.forEach((line, i) => {
+        const [fromX, toX, fromY, toY] = lineOffsets[i % lineOffsets.length];
+        finaleTl.fromTo(line, { xPercent: fromX, y: fromY }, { xPercent: toX, y: toY }, 0);
+      });
+      if (finaleActions) {
+        finaleTl.fromTo(finaleActions, { y: 48 }, { y: -20 }, 0);
+      }
+    }
+
     gsap.from(".footer-inner", {
       yPercent: -12,
       ease: "none",

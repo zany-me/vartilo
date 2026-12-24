@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 
 import appMeta from "../app-meta.json";
 import { SITE_URL } from "@/lib/site-url";
+import { THEME_BOOT_SCRIPT } from "@/lib/theme-script";
 import "../site.css";
 
 const title = appMeta.og_title;
@@ -51,6 +52,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           type="font/woff2"
           crossOrigin="anonymous"
         />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Petit+Formal+Script&display=swap"
+        />
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
       </head>
       <body suppressHydrationWarning>{children}</body>
     </html>
